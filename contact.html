@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monarch · contact</title>
+  <!-- premium typography: inter + display playfair -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fcf8f0;
+      font-family: 'Inter', sans-serif;
+      color: #251f1b;
+      line-height: 1.5;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* brand identity */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #251f1b;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      background: #b48b6b;
+      border-radius: 44% 56% 38% 62% / 54% 42% 58% 46%;
+      box-shadow: 0 8px 16px rgba(180, 139, 107, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #fcf3e4;
+      transform: rotate(-4deg);
+      transition: transform 0.2s;
+    }
+
+    .brand-mark:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #2e231c, #5c3f2b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-tagline {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #7d6b5a;
+      border-left: 2px solid #dccbbc;
+      padding-left: 0.75rem;
+      margin-left: 0.25rem;
+      font-weight: 400;
+    }
+
+    /* navigation – floating, asymmetric */
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0 0.8rem;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #3a2d24;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #b48b6b;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #b48b6b;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: #251f1b;
+      color: #f6efe6;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px 12px 40px 12px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+      border: none;
+      cursor: default;
+    }
+
+    /* CONTACT HERO — editorial storytelling */
+    .contact-hero {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 2.8rem;
+      margin: 3rem 0 3rem;
+      align-items: center;
+    }
+
+    .contact-hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 3.2rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #1e1612;
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-hero-content h1 i {
+      font-weight: 400;
+      color: #b48b6b;
+      font-style: italic;
+    }
+
+    .contact-hero-desc {
+      font-size: 1.1rem;
+      color: #4d3c2f;
+      max-width: 90%;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #dccbbc;
+      padding-left: 1.2rem;
+    }
+
+    .contact-hero-meta {
+      display: flex;
+      gap: 1.8rem;
+      font-size: 0.85rem;
+      color: #6b5b4b;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .contact-image {
+      background: #e1d3c0;
+      border-radius: 60% 40% 50% 50% / 40% 50% 50% 60%;
+      height: 280px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="%23dccbbc"/><circle cx="120" cy="110" r="45" fill="%23b48b6b" opacity="0.2"/><circle cx="280" cy="180" r="70" fill="%239f7a5c" opacity="0.15"/><path d="M30 220 Q 150 180 280 230 T 370 190" stroke="%239f7a5c" stroke-width="2" fill="none"/><circle cx="200" cy="150" r="12" fill="%23fcf3e4" opacity="0.4"/></svg>');
+      background-size: cover;
+      background-position: center;
+      box-shadow: -20px 20px 0 #f0e3d4;
+      transform: rotate(1deg);
+    }
+
+    /* contact card grid – handcrafted */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin: 3rem 0 4.5rem;
+    }
+
+    .contact-form-card {
+      background: #f5ede4;
+      padding: 2.5rem 2.5rem 2.8rem;
+      border-radius: 80px 12px 80px 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+      border: 1px solid rgba(255,255,240,0.4);
+    }
+
+    .contact-form-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-form-card p {
+      color: #4d3c2f;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-form-card label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin: 1rem 0 0.3rem;
+      color: #2d221b;
+    }
+
+    .contact-form-card input,
+    .contact-form-card textarea,
+    .contact-form-card select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: #fcf8f0;
+      border: 1px solid #dccbbc;
+      border-radius: 30px 6px 30px 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      outline: none;
+      color: #251f1b;
+    }
+
+    .contact-form-card input:focus,
+    .contact-form-card textarea:focus,
+    .contact-form-card select:focus {
+      border-color: #b48b6b;
+      box-shadow: 0 0 0 3px rgba(180, 139, 107, 0.2);
+    }
+
+    .contact-form-card textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .submit-btn {
+      background: #251f1b;
+      color: #f6efe6;
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 40px 12px 40px 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 1.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.03em;
+    }
+
+    .submit-btn:hover {
+      background: #b48b6b;
+      transform: scale(1.01);
+      box-shadow: 0 8px 16px rgba(180, 139, 107, 0.25);
+    }
+
+    /* contact details — right side */
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .detail-card {
+      background: #efe5d9;
+      padding: 1.8rem 2rem;
+      border-radius: 20px 80px 20px 80px;
+      border: 1px solid rgba(255,255,240,0.3);
+      transition: 0.15s;
+    }
+
+    .detail-card:nth-child(2) {
+      background: #f2e7da;
+      border-radius: 80px 20px 80px 20px;
+    }
+    .detail-card:nth-child(3) {
+      background: #f0e3d4;
+      border-radius: 40% 12px 40% 12px;
+    }
+
+    .detail-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .detail-card p {
+      color: #3f3227;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .detail-card .icon-badge {
+      display: inline-block;
+      background: #b48b6b;
+      color: #fcf3e4;
+      padding: 0.2rem 1rem;
+      border-radius: 40px 6px 40px 6px;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    /* social proof / additional */
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      background: #dccbbc;
+      color: #251f1b;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px 6px 40px 6px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+
+    .social-links a:hover {
+      background: #b48b6b;
+      color: #fcf3e4;
+    }
+
+    /* faq / extra – small */
+    .contact-faq {
+      margin: 3.5rem 0 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.8rem;
+    }
+
+    .contact-faq-item {
+      background: #f5ede4;
+      padding: 1.4rem 1.8rem;
+      border-radius: 100px 12px 100px 12px;
+      font-size: 0.9rem;
+    }
+
+    .contact-faq-item strong {
+      font-weight: 600;
+      display: block;
+      font-size: 1rem;
+    }
+
+    /* footer – consistent */
+    .footer {
+      margin-top: 4rem;
+      padding: 3rem 0 1.5rem;
+      border-top: 2px solid #e5d6c4;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .footer-brand .brand-mark {
+      width: 38px;
+      height: 38px;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-brand p {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: #5d4d3d;
+    }
+
+    .footer-links h5 {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.8rem;
+      color: #2d221b;
+    }
+
+    .footer-links a {
+      display: block;
+      text-decoration: none;
+      color: #5d4d3d;
+      font-size: 0.85rem;
+      padding: 0.2rem 0;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: #b48b6b;
+    }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      border-top: 1px solid #dccbbc;
+      padding-top: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #7d6b5a;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 880px) {
+      .contact-hero, .contact-grid, .contact-faq {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .footer {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .contact-hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .footer {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- header & navigation -->
+  <header class="nav-wrap">
+    <a href="#" class="brand">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">Monarch Pastry Haven</span>
+      <span class="brand-tagline">authority · since 2020</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" style="color:#b48b6b;">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html">CATEGORIES</a>
+      <a href="disclamier.html">DISCLAMIER</a>
+    </div>
+  </header>
+
+  <!-- contact hero -->
+  <section class="contact-hero">
+    <div class="contact-hero-content">
+      <h1>Let’s <i>connect</i> over pastry</h1>
+      <div class="contact-hero-desc">Reach out for collaborations, press, or just to share your baking triumphs. Our kitchen door is always open.</div>
+      <div class="contact-hero-meta">
+        <span>📬 response within 24h</span>
+        <span>📍 Vienna & Paris</span>
+      </div>
+    </div>
+    <div class="contact-image"></div>
+  </section>
+
+  <!-- contact grid: form + details -->
+  <div class="contact-grid">
+    <!-- form -->
+    <div class="contact-form-card">
+      <h2>Send a note</h2>
+      <p>We’ll reply with a dash of butter and a pinch of wisdom.</p>
+      <form>
+        <div class="form-row">
+          <div>
+            <label for="name">Full name</label>
+            <input type="text" id="name" placeholder="e.g. Marie Antoinette" />
+          </div>
+          <div>
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="marie@patisserie.com" />
+          </div>
+        </div>
+
+        <label for="subject">Subject</label>
+        <select id="subject">
+          <option>Press / media</option>
+          <option>Collaboration</option>
+          <option>Recipe question</option>
+          <option>Workshop enquiry</option>
+          <option>Other</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us about your croissant journey…"></textarea>
+
+        <button type="submit" class="submit-btn">✉️ Send carrier pigeon</button>
+      </form>
+    </div>
+
+    <!-- contact details cards -->
+    <div class="contact-details">
+      <div class="detail-card">
+        <span class="icon-badge">📍 flagship</span>
+        <h3>Monarch Atelier</h3>
+        <p>1030 Vienna, Landstrasser Hauptstrasse 12<br /> +43 664 123 4567</p>
+        <p style="margin-top:0.4rem; font-size:0.85rem;">open mon–fri 7:30–18:00</p>
+      </div>
+      <div class="detail-card">
+        <span class="icon-badge">📬 press</span>
+        <h3>Media & partnerships</h3>
+        <p>press@monarchpastry.com<br /> +33 1 23 45 67 89</p>
+        <p style="margin-top:0.4rem; font-size:0.85rem;">we reply within 12h</p>
+      </div>
+      <div class="detail-card">
+        <span class="icon-badge">🍰 social</span>
+        <h3>Find us</h3>
+        <div class="social-links">
+          <a href="#">Instagram</a>
+          <a href="#">YouTube</a>
+          <a href="#">Substack</a>
+        </div>
+        <p style="margin-top:0.8rem; font-size:0.85rem;">#monarchpastry · daily dough stories</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- extra contact faq / quick answers -->
+  <div class="contact-faq">
+    <div class="contact-faq-item"><strong>📦 Shipping?</strong> We ship selected dry goods & equipment within EU.</div>
+    <div class="contact-faq-item"><strong>🎓 Workshops?</strong> Yes — in Vienna and Paris. Subscribe for dates.</div>
+    <div class="contact-faq-item"><strong>📸 Press kit?</strong> Request via press@monarchpastry.com</div>
+  </div>
+
+  <!-- footer – handcrafted -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-mark" style="display:inline-flex;">M</span>
+      <span style="font-family:'Playfair Display',serif; font-weight:600; font-size:1.4rem; margin-left:0.5rem;">Monarch Pastry</span>
+      <p>© 2026 · authority in pastry arts.<br /> est. 2020 · vienna & paris</p>
+    </div>
+    <div class="footer-links"><h5>pages</h5><a href="#">blog</a><a href="#">categories</a><a href="#">about</a><a href="#">contact</a></div>
+    <div class="footer-links"><h5>legal</h5><a href="#">privacy</a><a href="#">terms</a><a href="#">cookie policy</a><a href="#">disclaimer</a></div>
+    <div class="footer-links"><h5>resources</h5><a href="#">archive</a><a href="#">authors</a><a href="#">faq</a><a href="#">sitemap</a></div>
+    <div class="footer-bottom">
+      <span>editorial policy · all content original</span>
+      <span>🪄 handcrafted with pastry wisdom</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disclaimer · Monarch Pastry Haven</title>
+  <!-- premium typography: inter + display playfair -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fcf8f0;
+      font-family: 'Inter', sans-serif;
+      color: #251f1b;
+      line-height: 1.5;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* brand identity */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #251f1b;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      background: #b48b6b;
+      border-radius: 44% 56% 38% 62% / 54% 42% 58% 46%;
+      box-shadow: 0 8px 16px rgba(180, 139, 107, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #fcf3e4;
+      transform: rotate(-4deg);
+      transition: transform 0.2s;
+    }
+
+    .brand-mark:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #2e231c, #5c3f2b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-tagline {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #7d6b5a;
+      border-left: 2px solid #dccbbc;
+      padding-left: 0.75rem;
+      margin-left: 0.25rem;
+      font-weight: 400;
+    }
+
+    /* navigation – floating, asymmetric */
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0 0.8rem;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #3a2d24;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #b48b6b;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #b48b6b;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: #251f1b;
+      color: #f6efe6;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px 12px 40px 12px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+      border: none;
+      cursor: default;
+    }
+
+    /* page header – editorial */
+    .page-header {
+      margin: 3.5rem 0 2.5rem;
+      border-bottom: 2px solid #e5d6c4;
+      padding-bottom: 1.2rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 3.4rem;
+      letter-spacing: -0.02em;
+      color: #1e1612;
+    }
+
+    .page-header h1 i {
+      font-weight: 400;
+      color: #b48b6b;
+      font-style: italic;
+    }
+
+    .page-header .subhead {
+      font-size: 1.2rem;
+      color: #4d3c2f;
+      border-left: 4px solid #dccbbc;
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+      max-width: 70%;
+    }
+
+    /* privacy content – clean, spacious (reused for cookies) */
+    .privacy-content {
+      background: #f8f1e8;
+      padding: 3rem 3.5rem;
+      border-radius: 60px 20px 60px 20px;
+      margin: 2.5rem 0 4rem;
+      border: 1px solid #e5d6c4;
+    }
+
+    .privacy-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 2.2rem;
+      margin: 2rem 0 1rem;
+      color: #2a1f19;
+    }
+
+    .privacy-content h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .privacy-content p {
+      font-size: 1.05rem;
+      color: #3f3227;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .privacy-content ul {
+      margin: 1rem 0 1.5rem 1.8rem;
+      list-style: disc;
+    }
+
+    .privacy-content ul li {
+      font-size: 1rem;
+      color: #3f3227;
+      line-height: 1.6;
+      margin-bottom: 0.3rem;
+    }
+
+    .privacy-content .highlight {
+      background: #f0e3d4;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px 6px 30px 6px;
+      font-weight: 500;
+    }
+
+    .privacy-divider {
+      width: 80px;
+      height: 4px;
+      background: #b48b6b;
+      border-radius: 40px;
+      margin: 2rem 0;
+    }
+
+    .badge-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .badge {
+      background: #fcf3e4;
+      padding: 0.4rem 1.4rem;
+      border-radius: 40px 8px 40px 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #2d1f17;
+      border: 1px solid #dccbbc;
+    }
+
+    /* footer – handcrafted with many links */
+    .footer {
+      margin-top: 5rem;
+      padding: 3rem 0 1.5rem;
+      border-top: 2px solid #e5d6c4;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .footer-brand .brand-mark {
+      width: 38px;
+      height: 38px;
+      font-size: 1.2rem;
+    }
+
+    .footer-brand p {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: #5d4d3d;
+    }
+
+    .footer-links h5 {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.8rem;
+      color: #2d221b;
+    }
+
+    .footer-links a {
+      display: block;
+      text-decoration: none;
+      color: #5d4d3d;
+      font-size: 0.85rem;
+      padding: 0.2rem 0;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: #b48b6b;
+    }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      border-top: 1px solid #dccbbc;
+      padding-top: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #7d6b5a;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 880px) {
+      .privacy-content {
+        padding: 2rem 1.8rem;
+      }
+      .footer {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .page-header h1 {
+        font-size: 2.4rem;
+      }
+      .footer {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- header & navigation -->
+  <header class="nav-wrap">
+    <a href="#" class="brand">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">Monarch Pastry Haven</span>
+      <span class="brand-tagline">authority · since 2020</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">CATEGORIES</a></li>
+      <li><a href="disclamier.html" style="color:#b48b6b;">DISCLAIMER</a></li>
+    </ul>
+  </header>
+
+  <!-- page header -->
+  <div class="page-header">
+    <h1>Disclaimer <i>notice</i></h1>
+    <div class="subhead">Clarity, integrity, and a dash of buttery honesty — our promise to you.</div>
+  </div>
+
+  <!-- disclaimer content -->
+  <section class="privacy-content">
+    <h2>📜 general information</h2>
+    <p><strong>Monarch Pastry Haven</strong> is a purveyor of fine pastry arts, recipes, and culinary inspiration. All content published on this website is for <strong>informational and entertainment purposes</strong> only. While we strive for accuracy, we make no representations or warranties of any kind, express or implied, about the completeness, reliability, or suitability of the information provided.</p>
+    <div class="privacy-divider"></div>
+
+    <h2>🍞 professional advice disclaimer</h2>
+    <p>The content on this site does not constitute professional culinary, nutritional, or dietary advice. Always consult a qualified specialist before making any dietary changes. Our recipes are tested with care, but individual results may vary based on ingredients, equipment, and technique.</p>
+
+    <h2>🔗 external links</h2>
+    <p>Our website may contain links to external sites. We do not control or endorse the content, policies, or practices of any third-party websites. We are not responsible for any loss or damage that may arise from your use of such sites. Proceed with your own discretion.</p>
+
+    <h2>⚖️ liability & accuracy</h2>
+    <p>Every effort is made to keep the website up and running smoothly. However, <strong>Monarch Pastry Haven</strong> takes no responsibility for, and will not be liable for, the website being temporarily unavailable due to technical issues beyond our control. We also reserve the right to update, modify, or remove content at any time without prior notice.</p>
+
+    <h2>🖋️ personal responsibility</h2>
+    <p>By using this website, you assume full responsibility for your actions and decisions. You agree to use the information provided at your own risk. We are not liable for any errors, omissions, or outcomes related to your use of our content.</p>
+
+    <div class="badge-grid">
+      <span class="badge">📖 editorial integrity</span>
+      <span class="badge">🧑‍🍳 tested with love</span>
+      <span class="badge">🛡️ your discretion</span>
+    </div>
+
+    <h2>📬 contact & questions</h2>
+    <p>If you have any questions regarding this disclaimer, please <a href="contact.html" style="color:#b48b6b; text-decoration:underline;">reach out to us</a>. We’re here to help clarify and ensure your experience with Monarch Pastry Haven is nothing short of delightful.</p>
+    <p><em>Last updated: July 2026</em></p>
+  </section>
+
+  <!-- footer – handcrafted with many links -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-mark" style="display:inline-flex;">M</span>
+      <span style="font-family:'Playfair Display',serif; font-weight:600; font-size:1.4rem; margin-left:0.5rem;">Monarch Pastry</span>
+      <p>© 2026 · authority in pastry arts.<br> est. 2020 · vienna & paris</p>
+    </div>
+    <div class="footer-links"><h5>pages</h5><a href="#">blog</a><a href="#">categories</a><a href="#">about</a><a href="#">contact</a></div>
+    <div class="footer-links"><h5>legal</h5><a href="#">privacy</a><a href="#">terms</a><a href="#">cookie policy</a><a href="#">disclaimer</a></div>
+    <div class="footer-links"><h5>resources</h5><a href="#">archive</a><a href="#">authors</a><a href="#">faq</a><a href="#">sitemap</a></div>
+    <div class="footer-bottom">
+      <span>editorial policy · all content original</span>
+      <span>🪄 handcrafted with pastry wisdom</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

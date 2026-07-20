@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About · Monarch Pastry Haven</title>
+  <!-- premium typography: inter + display playfair -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fcf8f0;
+      font-family: 'Inter', sans-serif;
+      color: #251f1b;
+      line-height: 1.5;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* brand identity */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #251f1b;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      background: #b48b6b;
+      border-radius: 44% 56% 38% 62% / 54% 42% 58% 46%;
+      box-shadow: 0 8px 16px rgba(180, 139, 107, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #fcf3e4;
+      transform: rotate(-4deg);
+      transition: transform 0.2s;
+    }
+
+    .brand-mark:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #2e231c, #5c3f2b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-tagline {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #7d6b5a;
+      border-left: 2px solid #dccbbc;
+      padding-left: 0.75rem;
+      margin-left: 0.25rem;
+      font-weight: 400;
+    }
+
+    /* navigation – floating, asymmetric */
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0 0.8rem;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #3a2d24;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #b48b6b;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #b48b6b;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: #251f1b;
+      color: #f6efe6;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px 12px 40px 12px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+      border: none;
+      cursor: default;
+    }
+
+    /* page title – editorial */
+    .page-header {
+      margin: 3.5rem 0 2.5rem;
+      border-bottom: 2px solid #e5d6c4;
+      padding-bottom: 1.2rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 3.4rem;
+      letter-spacing: -0.02em;
+      color: #1e1612;
+    }
+
+    .page-header h1 i {
+      font-weight: 400;
+      color: #b48b6b;
+      font-style: italic;
+    }
+
+    .page-header .subhead {
+      font-size: 1.2rem;
+      color: #4d3c2f;
+      border-left: 4px solid #dccbbc;
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+      max-width: 70%;
+    }
+
+    /* about story grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      margin: 2.5rem 0 4rem;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      color: #3f3227;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text .signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #b48b6b;
+      margin-top: 1.5rem;
+    }
+
+    .about-image {
+      background: #e1d3c0;
+      border-radius: 60% 40% 50% 50% / 40% 50% 50% 60%;
+      height: 320px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="%23dccbbc"/><circle cx="120" cy="110" r="45" fill="%23b48b6b" opacity="0.2"/><circle cx="280" cy="180" r="70" fill="%239f7a5c" opacity="0.15"/><path d="M30 220 Q 150 180 280 230 T 370 190" stroke="%239f7a5c" stroke-width="2" fill="none"/><circle cx="200" cy="150" r="12" fill="%23fcf3e4" opacity="0.4"/></svg>');
+      background-size: cover;
+      background-position: center;
+      box-shadow: -20px 20px 0 #f0e3d4;
+      transform: rotate(1deg);
+    }
+
+    /* values / philosophy cards */
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      margin: 3.5rem 0 4rem;
+    }
+
+    .value-card {
+      background: #f5ede4;
+      padding: 2rem 1.5rem;
+      border-radius: 80px 12px 60px 12px;
+      border: 1px solid rgba(255,255,240,0.5);
+    }
+    .value-card:nth-child(2) {
+      background: #efe5d9;
+      border-radius: 12px 80px 12px 60px;
+    }
+    .value-card:nth-child(3) {
+      background: #f2e7da;
+      border-radius: 40% 12px 40% 12px;
+    }
+    .value-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+    }
+    .value-card p {
+      font-size: 0.95rem;
+      color: #4d3d30;
+      margin-top: 0.5rem;
+    }
+
+    /* team spotlight */
+    .team-section {
+      background: #f0e3d4;
+      padding: 2.8rem 3rem;
+      border-radius: 40px 80px 40px 80px;
+      margin: 3rem 0;
+    }
+
+    .team-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+    }
+
+    .team-member {
+      background: #faf3ea;
+      padding: 1.4rem 1.2rem;
+      border-radius: 50px 12px 50px 12px;
+      text-align: center;
+    }
+    .team-member .avatar {
+      width: 70px;
+      height: 70px;
+      background: #b48b6b;
+      border-radius: 60% 40% 50% 50% / 40% 50% 50% 60%;
+      margin: 0 auto 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #fcf3e4;
+      font-weight: 300;
+    }
+    .team-member h4 {
+      font-weight: 600;
+    }
+    .team-member p {
+      font-size: 0.8rem;
+      color: #5a4a3a;
+    }
+
+    /* timeline / story */
+    .story-timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .timeline-item {
+      background: #f5ede4;
+      padding: 1.8rem 2rem;
+      border-radius: 100px 12px 100px 12px;
+    }
+    .timeline-item:nth-child(2) {
+      border-radius: 12px 100px 12px 100px;
+    }
+    .timeline-item .year {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #b48b6b;
+    }
+    .timeline-item h4 {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .timeline-item p {
+      font-size: 0.95rem;
+      color: #4d3d30;
+    }
+
+    /* footer – handcrafted with many links */
+    .footer {
+      margin-top: 5rem;
+      padding: 3rem 0 1.5rem;
+      border-top: 2px solid #e5d6c4;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .footer-brand .brand-mark {
+      width: 38px;
+      height: 38px;
+      font-size: 1.2rem;
+    }
+
+    .footer-brand p {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: #5d4d3d;
+    }
+
+    .footer-links h5 {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.8rem;
+      color: #2d221b;
+    }
+
+    .footer-links a {
+      display: block;
+      text-decoration: none;
+      color: #5d4d3d;
+      font-size: 0.85rem;
+      padding: 0.2rem 0;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: #b48b6b;
+    }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      border-top: 1px solid #dccbbc;
+      padding-top: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #7d6b5a;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 880px) {
+      .about-grid, .story-timeline {
+        grid-template-columns: 1fr;
+      }
+      .values {
+        grid-template-columns: repeat(2,1fr);
+      }
+      .footer {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .page-header h1 {
+        font-size: 2.4rem;
+      }
+      .values {
+        grid-template-columns: 1fr;
+      }
+      .footer {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- header & navigation -->
+  <header class="nav-wrap">
+    <a href="#" class="brand">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">Monarch Pastry Haven</span>
+      <span class="brand-tagline">authority · since 2020</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">CATEGORIES</a></li>
+      <li><a href="disclamier.html">DISCLAMIER</a></li>
+    </ul>
+  </header>
+
+  <!-- page header -->
+  <div class="page-header">
+    <h1>About <i>Monarch</i> Pastry</h1>
+    <div class="subhead">Where butter meets precision, and every layer tells a story.</div>
+  </div>
+
+  <!-- main about story -->
+  <section class="about-grid">
+    <div class="about-text">
+      <h2>Our craft, our <i>raison d'être</i></h2>
+      <p>Monarch Pastry Haven was born from a restless pursuit: to elevate viennoiserie and gateaux into an art form. We believe that great pastry is not just technique — it's a dialogue between temperature, time, and texture.</p>
+      <p>Every croissant we craft undergoes a 48‑hour fermentation, using French butter (82% fat) and heritage flour. Our kitchen is a laboratory of precision, yet we honour the rustic charm of traditional patisserie.</p>
+      <p>We opened our doors in 2020, but our philosophy draws from centuries of European baking. Today, Monarch is a sanctuary for pastry enthusiasts, from home bakers to Michelin‑starred chefs.</p>
+      <div class="signature">— The Monarch Team</div>
+    </div>
+    <div class="about-image"></div>
+  </section>
+
+  <!-- values cards -->
+  <div class="values">
+    <div class="value-card"><h3>🧈 Quality</h3><p>Single‑origin butter, stone‑ground flour, and seasonal fruit — no compromises.</p></div>
+    <div class="value-card"><h3>⏳ Patience</h3><p>Lamination is a meditation. We rest, fold, and proof with unwavering discipline.</p></div>
+    <div class="value-card"><h3>📖 Education</h3><p>We share our knowledge through detailed guides, recipes, and science‑backed articles.</p></div>
+  </div>
+
+  <!-- team spotlight -->
+  <div class="team-section">
+    <h2>👩‍🍳 meet the artisans</h2>
+    <div class="team-grid">
+      <div class="team-member"><div class="avatar">E</div><h4>Elena V.</h4><p>Head pastry chef · 18 yrs</p></div>
+      <div class="team-member"><div class="avatar">M</div><h4>Matthieu R.</h4><p>Viennoiserie specialist</p></div>
+      <div class="team-member"><div class="avatar">S</div><h4>Sophie K.</h4><p>Chocolatier & glaze artist</p></div>
+      <div class="team-member"><div class="avatar">J</div><h4>James L.</h4><p>Dough whisperer · fermentation</p></div>
+    </div>
+  </div>
+
+  <!-- story timeline -->
+  <div class="story-timeline">
+    <div class="timeline-item"><span class="year">2020</span><h4>foundation</h4><p>Monarch opens in a small atelier in Vienna, focusing on sourdough croissants.</p></div>
+    <div class="timeline-item"><span class="year">2022</span><h4>expansion</h4><p>We move to a larger kitchen, add a chocolate lab, and launch our online blog.</p></div>
+    <div class="timeline-item"><span class="year">2024</span><h4>recognition</h4><p>Featured in 'Art of Baking' journal; our croissant recipe goes viral.</p></div>
+    <div class="timeline-item"><span class="year">2026</span><h4>today</h4><p>A global community of bakers, with over 200 free resources and a thriving newsletter.</p></div>
+  </div>
+
+  <!-- footer – handcrafted with many links -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-mark" style="display:inline-flex;">M</span>
+      <span style="font-family:'Playfair Display',serif; font-weight:600; font-size:1.4rem; margin-left:0.5rem;">Monarch Pastry</span>
+      <p>© 2026 · authority in pastry arts.<br> est. 2020 · vienna & paris</p>
+    </div>
+    <div class="footer-links"><h5>pages</h5><a href="#">blog</a><a href="#">categories</a><a href="#">about</a><a href="#">contact</a></div>
+    <div class="footer-links"><h5>legal</h5><a href="#">privacy</a><a href="#">terms</a><a href="#">cookie policy</a><a href="#">disclaimer</a></div>
+    <div class="footer-links"><h5>resources</h5><a href="#">archive</a><a href="#">authors</a><a href="#">faq</a><a href="#">sitemap</a></div>
+    <div class="footer-bottom">
+      <span>editorial policy · all content original</span>
+      <span>🪄 handcrafted with pastry wisdom</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
